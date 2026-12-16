@@ -1,0 +1,6 @@
+# Secrets locaux
+.env
+
+# IDE
+.idea/
+*.iml

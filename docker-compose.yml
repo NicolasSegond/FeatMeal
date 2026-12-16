@@ -1,0 +1,46 @@
+name: fitmeal
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:?copier .env.example vers .env}
+      POSTGRES_USER: ${DB_USER:?copier .env.example vers .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?copier .env.example vers .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Développement avec rechargement automatique : docker compose up --build --watch
+  api:
+    build:
+      context: ./backend
+      target: dev
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./backend/src
+          target: /build/src
+        - action: rebuild
+          path: ./backend/pom.xml
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:5005:5005"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

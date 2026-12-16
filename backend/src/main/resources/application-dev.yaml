@@ -1,0 +1,17 @@
+spring:
+  config:
+    # Lit le .env de la racine du dépôt, que l'application soit lancée depuis la racine ou depuis backend/.
+    import: optional:file:./.env[.properties], optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    com.fitmeal: debug
+    org.hibernate.SQL: debug

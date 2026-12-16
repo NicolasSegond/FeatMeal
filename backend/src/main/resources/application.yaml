@@ -1,0 +1,18 @@
+# Configuration commune à tous les profils.
+spring:
+  application:
+    name: fitmeal
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # le schéma appartient à Flyway, Hibernate vérifie seulement qu'il correspond aux entités
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+fitmeal:
+  # Utilisateur utilisé à la place de l'utilisateur connecté jusqu'au sprint 6 (US-11.3).
+  demo-user-email: demo@fitmeal.local

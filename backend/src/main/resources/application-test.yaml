@@ -1,0 +1,4 @@
+# La connexion à la base est fournie par Testcontainers (voir TestcontainersConfiguration).
+logging:
+  level:
+    com.fitmeal: debug
