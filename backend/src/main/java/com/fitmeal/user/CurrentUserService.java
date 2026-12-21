@@ -10,19 +10,19 @@ import org.springframework.stereotype.Service;
 @Service
 public class CurrentUserService {
 
-	private final UserRepository userRepository;
+    private final UserRepository userRepository;
 
-	private final String demoUserEmail;
+    private final String demoUserEmail;
 
-	public CurrentUserService(UserRepository userRepository,
-			@Value("${fitmeal.demo-user-email}") String demoUserEmail) {
-		this.userRepository = userRepository;
-		this.demoUserEmail = demoUserEmail;
-	}
+    public CurrentUserService(
+            UserRepository userRepository, @Value("${fitmeal.demo-user-email}") String demoUserEmail) {
+        this.userRepository = userRepository;
+        this.demoUserEmail = demoUserEmail;
+    }
 
-	public User getCurrentUser() {
-		return userRepository.findByEmail(demoUserEmail)
-				.orElseThrow(() -> new IllegalStateException("Utilisateur démo absent : " + demoUserEmail));
-	}
-
+    public User getCurrentUser() {
+        return userRepository
+                .findByEmail(demoUserEmail)
+                .orElseThrow(() -> new IllegalStateException("Utilisateur démo absent : " + demoUserEmail));
+    }
 }

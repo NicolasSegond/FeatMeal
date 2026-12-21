@@ -8,12 +8,12 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class OpenApiConfig {
 
-	@Bean
-	OpenAPI fitMealOpenApi() {
-		return new OpenAPI().info(new Info()
-				.title("FitMeal API")
-				.version("v1")
-				.description("Armoire, plats générés par IA, liste de courses et suivi sportif."));
-	}
-
+    @Bean
+    OpenAPI fitMealOpenApi() {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("FitMeal API")
+                        .version("v1")
+                        .description("Armoire, plats générés par IA, liste de courses et suivi sportif."));
+    }
 }

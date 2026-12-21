@@ -18,41 +18,40 @@ import lombok.Setter;
 @NoArgsConstructor
 public class Ingredient {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Setter(AccessLevel.NONE)
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Setter(AccessLevel.NONE)
+    private Long id;
 
-	private String nom;
+    private String nom;
 
-	@Column(name = "calories_100g")
-	private double calories100g;
+    @Column(name = "calories_100g")
+    private double calories100g;
 
-	@Column(name = "proteines_100g")
-	private double proteines100g;
+    @Column(name = "proteines_100g")
+    private double proteines100g;
 
-	@Column(name = "glucides_100g")
-	private double glucides100g;
+    @Column(name = "glucides_100g")
+    private double glucides100g;
 
-	@Column(name = "lipides_100g")
-	private double lipides100g;
+    @Column(name = "lipides_100g")
+    private double lipides100g;
 
-	@Enumerated(EnumType.STRING)
-	private Rayon rayon;
+    @Enumerated(EnumType.STRING)
+    private Rayon rayon;
 
-	@Enumerated(EnumType.STRING)
-	private UniteMesure uniteMesure;
+    @Enumerated(EnumType.STRING)
+    private UniteMesure uniteMesure;
 
-	private String codeBarres;
+    private String codeBarres;
 
-	/** Poids d'une pièce en grammes, pour les ingrédients en PIECE (RG-05). */
-	@Column(name = "poids_unitaire_g")
-	private Double poidsUnitaireG;
+    /** Poids d'une pièce en grammes, pour les ingrédients en PIECE (RG-05). */
+    @Column(name = "poids_unitaire_g")
+    private Double poidsUnitaireG;
 
-	/** Quantité vendue en magasin, exprimée dans {@link #uniteMesure} (RG-11). */
-	private Double conditionnement;
+    /** Quantité vendue en magasin, exprimée dans {@link #uniteMesure} (RG-11). */
+    private Double conditionnement;
 
-	@Enumerated(EnumType.STRING)
-	private SourceIngredient source;
-
+    @Enumerated(EnumType.STRING)
+    private SourceIngredient source;
 }
