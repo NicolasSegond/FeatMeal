@@ -1,6 +1,6 @@
 package com.fitmeal.ingredient.entity;
 
-public enum UniteMesure {
+public enum UniteMesureEnum {
     GRAMME,
     MILLILITRE,
     PIECE

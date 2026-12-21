@@ -9,9 +9,9 @@ import static org.mockito.Mockito.when;
 
 import com.fitmeal.ingredient.dto.CreerIngredientRequest;
 import com.fitmeal.ingredient.entity.Ingredient;
-import com.fitmeal.ingredient.entity.Rayon;
-import com.fitmeal.ingredient.entity.SourceIngredient;
-import com.fitmeal.ingredient.entity.UniteMesure;
+import com.fitmeal.ingredient.entity.RayonEnum;
+import com.fitmeal.ingredient.entity.SourceIngredientEnum;
+import com.fitmeal.ingredient.entity.UniteMesureEnum;
 import com.fitmeal.ingredient.entity.ValeursNutritionnelles;
 import com.fitmeal.ingredient.exception.IngredientEnDoubleException;
 import com.fitmeal.ingredient.exception.IngredientIntrouvableException;
@@ -40,8 +40,8 @@ class IngredientServiceTests {
         var riz = Ingredient.creerManuel(
                 "Riz blanc cru",
                 new ValeursNutritionnelles(360, 7, 79, 1),
-                Rayon.EPICERIE,
-                UniteMesure.GRAMME,
+                RayonEnum.EPICERIE,
+                UniteMesureEnum.GRAMME,
                 null,
                 null,
                 null);
@@ -74,7 +74,7 @@ class IngredientServiceTests {
         var captor = ArgumentCaptor.forClass(Ingredient.class);
         verify(ingredientRepository).save(captor.capture());
         assertThat(captor.getValue().getNom()).isEqualTo("Quinoa");
-        assertThat(captor.getValue().getSource()).isEqualTo(SourceIngredient.MANUEL);
+        assertThat(captor.getValue().getSource()).isEqualTo(SourceIngredientEnum.MANUEL);
         assertThat(cree.calories100g()).isEqualTo(368);
     }
 
@@ -100,6 +100,6 @@ class IngredientServiceTests {
 
     private static CreerIngredientRequest requete(String nom, String codeBarres) {
         return new CreerIngredientRequest(
-                nom, 368.0, 14.0, 64.0, 6.0, Rayon.EPICERIE, UniteMesure.GRAMME, codeBarres, null, 500.0);
+                nom, 368.0, 14.0, 64.0, 6.0, RayonEnum.EPICERIE, UniteMesureEnum.GRAMME, codeBarres, null, 500.0);
     }
 }

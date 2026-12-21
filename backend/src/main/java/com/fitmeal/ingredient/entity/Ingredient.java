@@ -27,10 +27,10 @@ public class Ingredient {
     private ValeursNutritionnelles valeursNutritionnelles;
 
     @Enumerated(EnumType.STRING)
-    private Rayon rayon;
+    private RayonEnum rayon;
 
     @Enumerated(EnumType.STRING)
-    private UniteMesure uniteMesure;
+    private UniteMesureEnum uniteMesure;
 
     private String codeBarres;
 
@@ -42,14 +42,14 @@ public class Ingredient {
     private Double conditionnement;
 
     @Enumerated(EnumType.STRING)
-    private SourceIngredient source;
+    private SourceIngredientEnum source;
 
     /** Ingrédient saisi à la main : la source est toujours MANUEL et le nom est débarrassé des espaces autour. */
     public static Ingredient creerManuel(
             String nom,
             ValeursNutritionnelles valeursNutritionnelles,
-            Rayon rayon,
-            UniteMesure uniteMesure,
+            RayonEnum rayon,
+            UniteMesureEnum uniteMesure,
             String codeBarres,
             Double poidsUnitaireG,
             Double conditionnement) {
@@ -61,7 +61,7 @@ public class Ingredient {
         ingredient.codeBarres = codeBarres;
         ingredient.poidsUnitaireG = poidsUnitaireG;
         ingredient.conditionnement = conditionnement;
-        ingredient.source = SourceIngredient.MANUEL;
+        ingredient.source = SourceIngredientEnum.MANUEL;
         return ingredient;
     }
 }
