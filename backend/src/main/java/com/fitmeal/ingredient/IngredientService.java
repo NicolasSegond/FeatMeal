@@ -2,6 +2,7 @@ package com.fitmeal.ingredient;
 
 import java.util.List;
 
+import com.fitmeal.common.error.ConflictException;
 import com.fitmeal.common.error.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Limit;
@@ -27,6 +28,18 @@ public class IngredientService {
 		return ingredientRepository.findById(id)
 				.map(IngredientResponse::from)
 				.orElseThrow(() -> new ResourceNotFoundException("Ingrédient introuvable : " + id));
+	}
+
+	@Transactional
+	public IngredientResponse creer(IngredientRequest requete) {
+		var ingredient = requete.toNewEntity();
+		if (ingredientRepository.existsByNomIgnoreCase(ingredient.getNom())) {
+			throw new ConflictException("Un ingrédient porte déjà ce nom : " + ingredient.getNom());
+		}
+		if (ingredient.getCodeBarres() != null && ingredientRepository.existsByCodeBarres(ingredient.getCodeBarres())) {
+			throw new ConflictException("Un ingrédient porte déjà ce code-barres : " + ingredient.getCodeBarres());
+		}
+		return IngredientResponse.from(ingredientRepository.save(ingredient));
 	}
 
 }

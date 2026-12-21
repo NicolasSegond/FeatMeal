@@ -56,8 +56,8 @@ Conventions :
 | US-01.2 Swagger | 1 | Fait |
 | US-01.4 Flyway et données de démo | 1 | Fait |
 | US-02.1 Rechercher un ingrédient | 1 | Fait |
-| US-02.2 Créer un ingrédient | 1 | **À faire ensuite** (ajouter l'erreur 409) |
-| US-02.3 Modifier ou supprimer un ingrédient | 1 | À faire |
+| US-02.2 Créer un ingrédient | 1 | Fait |
+| US-02.3 Modifier ou supprimer un ingrédient | 1 | **À faire ensuite** |
 | US-02.4 Importer la table Ciqual | 1 | À faire |
 | US-03.1 à US-03.3 Armoire | 1 | À faire |
-| US-01.3 Erreurs au format commun | 2 | Base en place (400, 404, 500), à compléter au fil des stories |
+| US-01.3 Erreurs au format commun | 2 | Base en place (400, 404, 409, 500), à compléter au fil des stories |

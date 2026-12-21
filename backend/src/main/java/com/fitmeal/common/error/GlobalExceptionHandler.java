@@ -2,6 +2,7 @@ package com.fitmeal.common.error;
 
 import com.fitmeal.common.error.ApiError.ChampInvalide;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -25,6 +26,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	ResponseEntity<ApiError> handleNotFound(ResourceNotFoundException ex) {
 		return ResponseEntity.status(HttpStatus.NOT_FOUND)
 				.body(ApiError.of(HttpStatus.NOT_FOUND.value(), ex.getMessage()));
+	}
+
+	@ExceptionHandler(ConflictException.class)
+	ResponseEntity<ApiError> handleConflict(ConflictException ex) {
+		return ResponseEntity.status(HttpStatus.CONFLICT)
+				.body(ApiError.of(HttpStatus.CONFLICT.value(), ex.getMessage()));
+	}
+
+	/** Filet de sécurité : contrainte de la base violée malgré les vérifications du service (requêtes simultanées). */
+	@ExceptionHandler(DataIntegrityViolationException.class)
+	ResponseEntity<ApiError> handleDataIntegrity(DataIntegrityViolationException ex) {
+		log.warn("Contrainte de la base violée", ex);
+		return ResponseEntity.status(HttpStatus.CONFLICT)
+				.body(ApiError.of(HttpStatus.CONFLICT.value(), "La donnée entre en conflit avec une donnée existante"));
 	}
 
 	@ExceptionHandler(Exception.class)

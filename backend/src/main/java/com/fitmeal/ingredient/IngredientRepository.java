@@ -16,4 +16,9 @@ public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
 			""")
 	List<Ingredient> rechercherParNom(String texte, Limit limite);
 
+	/** Même règle que l'index unique ux_ingredient_nom : le nom est comparé sans tenir compte de la casse. */
+	boolean existsByNomIgnoreCase(String nom);
+
+	boolean existsByCodeBarres(String codeBarres);
+
 }
