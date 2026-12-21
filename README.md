@@ -45,7 +45,7 @@ com/fitmeal/
     ├── controller/  IngredientController
     ├── service/     IngredientService
     ├── repository/  IngredientRepository
-    ├── entity/      Ingredient, ValeursNutritionnelles, enums
+    ├── entity/      Ingredient, ValeursNutritionnelles, RayonEnum…
     ├── dto/         CreerIngredientRequest, IngredientResponse
     ├── mapper/      IngredientMapper
     └── exception/   IngredientIntrouvableException, IngredientEnDoubleException

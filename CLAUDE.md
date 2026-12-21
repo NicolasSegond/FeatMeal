@@ -119,13 +119,14 @@ Ne créer un sous-package que lorsqu'il a au moins une classe.
 ## Conventions de nommage
 
 Le métier en **français** (`rechercher`, `NB_MAX_RESULTATS`), les suffixes de rôle technique en anglais. Un nom dit
-*ce que fait* le type, jamais *quelle sorte* de type c'est : pas de suffixe `Enum`, `Interface`, `Impl`, `Dto`,
-`Entity`, ni de préfixe `I`.
+*ce que fait* le type, jamais *quelle sorte* de type c'est : pas de suffixe `Interface`, `Impl`, `Dto`, `Entity`, ni
+de préfixe `I`. **Seule exception : les enums prennent le suffixe `Enum`**, pour les distinguer des entités qui
+partagent le package `entity/`.
 
 | Élément | Convention | Exemple |
 |---|---|---|
 | Entité | nom métier au singulier | `Ingredient`, `Plat` |
-| Enum | nom métier au singulier ; constantes en `MAJUSCULES_SNAKE` | `Rayon.FRUITS_LEGUMES`, `UniteMesure` |
+| Enum | nom métier au singulier + `Enum` ; constantes en `MAJUSCULES_SNAKE` | `RayonEnum.FRUITS_LEGUMES`, `UniteMesureEnum` |
 | Record de valeur | nom métier | `ValeursNutritionnelles` |
 | Interface | nom du rôle | `IngredientRepository`, `GenerateurDePlats` |
 | Implémentation d'une interface | précise *comment* elle le fait | `GenerateurDePlatsOpenAi`, `GenerateurDePlatsFactice` |
@@ -143,8 +144,8 @@ Le métier en **français** (`rechercher`, `NB_MAX_RESULTATS`), les suffixes de 
 
 ### Enums
 
-- **Nom** : nom métier au singulier, sans suffixe `Enum` (`Rayon`, pas `Rayons` ni `RayonEnum`). Préfixer par le
-  domaine seulement si le nom seul est ambigu (`SourceIngredient`, car `Source` ne dit rien).
+- **Nom** : nom métier au singulier suivi de `Enum` (`RayonEnum`, pas `Rayon` ni `RayonsEnum`). Préfixer par le
+  domaine seulement si le nom seul est ambigu (`SourceIngredientEnum`, car `SourceEnum` ne dit rien).
 - **Constantes** : `MAJUSCULES_SNAKE`, sans accent ni abréviation obscure (`FRUITS_LEGUMES`, `GRAMME`, `PIECE`).
   Un sigle connu reste en sigle (`OFF` pour Open Food Facts, expliqué en Javadoc).
 - **Place** : dans `entity/` du domaine qui le possède. Un enum partagé par plusieurs domaines va dans `common/`.
@@ -154,7 +155,7 @@ Le métier en **français** (`rechercher`, `NB_MAX_RESULTATS`), les suffixes de 
   le JSON. Le nom d'une constante est donc un **contrat** : la renommer ou la supprimer exige une migration Flyway
   des données (`UPDATE …`) et casse les clients de l'API. Ajouter une constante est sans risque.
 - **Comportement** : un enum peut porter des champs et des méthodes quand la règle dépend de la constante
-  (`UniteMesure.GRAMME.convertirEnGrammes(…)`), plutôt qu'un `switch` répété dans les services. Un libellé
+  (`UniteMesureEnum.GRAMME.convertirEnGrammes(…)`), plutôt qu'un `switch` répété dans les services. Un libellé
   d'affichage éventuel est un champ (`"Fruits et légumes"`), jamais déduit du nom de la constante.
 
 ## Tests
