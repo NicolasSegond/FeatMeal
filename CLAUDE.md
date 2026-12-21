@@ -141,6 +141,22 @@ Le métier en **français** (`rechercher`, `NB_MAX_RESULTATS`), les suffixes de 
 | Test unitaire / d'intégration | `<Classe>Tests` / `<Domaine>IntegrationTests` | `IngredientServiceTests` |
 | Migration Flyway | `V<n>__verbe_complement.sql` | `V3__ajouter_table_armoire.sql` |
 
+### Enums
+
+- **Nom** : nom métier au singulier, sans suffixe `Enum` (`Rayon`, pas `Rayons` ni `RayonEnum`). Préfixer par le
+  domaine seulement si le nom seul est ambigu (`SourceIngredient`, car `Source` ne dit rien).
+- **Constantes** : `MAJUSCULES_SNAKE`, sans accent ni abréviation obscure (`FRUITS_LEGUMES`, `GRAMME`, `PIECE`).
+  Un sigle connu reste en sigle (`OFF` pour Open Food Facts, expliqué en Javadoc).
+- **Place** : dans `entity/` du domaine qui le possède. Un enum partagé par plusieurs domaines va dans `common/`.
+- **Javadoc** : une ligne sur l'enum si le sens n'est pas évident, et sur chaque constante qui ne s'explique pas
+  d'elle-même.
+- **Base et API** : stocké en texte (`@Enumerated(EnumType.STRING)`, colonne `VARCHAR(30)`), exposé tel quel dans
+  le JSON. Le nom d'une constante est donc un **contrat** : la renommer ou la supprimer exige une migration Flyway
+  des données (`UPDATE …`) et casse les clients de l'API. Ajouter une constante est sans risque.
+- **Comportement** : un enum peut porter des champs et des méthodes quand la règle dépend de la constante
+  (`UniteMesure.GRAMME.convertirEnGrammes(…)`), plutôt qu'un `switch` répété dans les services. Un libellé
+  d'affichage éventuel est un champ (`"Fruits et légumes"`), jamais déduit du nom de la constante.
+
 ## Tests
 
 - Toute story livre ses tests. Classes `XxxTests`, même package que la classe testée ; méthodes nommées par le
