@@ -1,7 +1,7 @@
 package com.fitmeal.ingredient.dto;
 
-import com.fitmeal.ingredient.entity.Rayon;
-import com.fitmeal.ingredient.entity.UniteMesure;
+import com.fitmeal.ingredient.entity.RayonEnum;
+import com.fitmeal.ingredient.entity.UniteMesureEnum;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -19,8 +19,8 @@ public record CreerIngredientRequest(
         @NotNull @PositiveOrZero Double proteines100g,
         @NotNull @PositiveOrZero Double glucides100g,
         @NotNull @PositiveOrZero Double lipides100g,
-        @NotNull Rayon rayon,
-        @NotNull UniteMesure uniteMesure,
+        @NotNull RayonEnum rayon,
+        @NotNull UniteMesureEnum uniteMesure,
 
         @Pattern(regexp = "\\d{8,14}", message = "doit contenir de 8 à 14 chiffres")
         String codeBarres,

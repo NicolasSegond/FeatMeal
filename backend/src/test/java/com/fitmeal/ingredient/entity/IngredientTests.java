@@ -11,9 +11,9 @@ class IngredientTests {
     @Test
     void unIngredientSaisiALaMainEstToujoursManuel() {
         var ingredient = Ingredient.creerManuel(
-                "Quinoa", QUINOA, Rayon.EPICERIE, UniteMesure.GRAMME, "3017620422003", null, 500.0);
+                "Quinoa", QUINOA, RayonEnum.EPICERIE, UniteMesureEnum.GRAMME, "3017620422003", null, 500.0);
 
-        assertThat(ingredient.getSource()).isEqualTo(SourceIngredient.MANUEL);
+        assertThat(ingredient.getSource()).isEqualTo(SourceIngredientEnum.MANUEL);
         assertThat(ingredient.getValeursNutritionnelles()).isEqualTo(QUINOA);
         assertThat(ingredient.getCodeBarres()).isEqualTo("3017620422003");
         assertThat(ingredient.getConditionnement()).isEqualTo(500.0);
@@ -21,8 +21,8 @@ class IngredientTests {
 
     @Test
     void retireLesEspacesAutourDuNom() {
-        var ingredient =
-                Ingredient.creerManuel("  Quinoa ", QUINOA, Rayon.EPICERIE, UniteMesure.GRAMME, null, null, null);
+        var ingredient = Ingredient.creerManuel(
+                "  Quinoa ", QUINOA, RayonEnum.EPICERIE, UniteMesureEnum.GRAMME, null, null, null);
 
         assertThat(ingredient.getNom()).isEqualTo("Quinoa");
     }

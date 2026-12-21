@@ -1,8 +1,8 @@
 package com.fitmeal.ingredient.dto;
 
-import com.fitmeal.ingredient.entity.Rayon;
-import com.fitmeal.ingredient.entity.SourceIngredient;
-import com.fitmeal.ingredient.entity.UniteMesure;
+import com.fitmeal.ingredient.entity.RayonEnum;
+import com.fitmeal.ingredient.entity.SourceIngredientEnum;
+import com.fitmeal.ingredient.entity.UniteMesureEnum;
 
 public record IngredientResponse(
         Long id,
@@ -11,9 +11,9 @@ public record IngredientResponse(
         double proteines100g,
         double glucides100g,
         double lipides100g,
-        Rayon rayon,
-        UniteMesure uniteMesure,
+        RayonEnum rayon,
+        UniteMesureEnum uniteMesure,
         String codeBarres,
         Double poidsUnitaireG,
         Double conditionnement,
-        SourceIngredient source) {}
+        SourceIngredientEnum source) {}

@@ -1,6 +1,6 @@
 package com.fitmeal.ingredient.entity;
 
-public enum Rayon {
+public enum RayonEnum {
     FRAIS,
     EPICERIE,
     FRUITS_LEGUMES,
