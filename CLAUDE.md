@@ -107,8 +107,7 @@ Ne créer un sous-package que lorsqu'il a au moins une classe.
 - **Checkstyle** (`backend/config/checkstyle/checkstyle.xml`) bloque le build : imports inutiles ou en `*`, nommage,
   méthodes > 40 lignes, complexité cyclomatique > 10, plus de 7 paramètres, `if` imbriqués sur plus de 2 niveaux,
   `System.out`, `printStackTrace`, `@Data` / `@Value` Lombok. Une violation se corrige en découpant le code.
-- Nommage : le métier en **français** (`rechercher`, `NB_MAX_RESULTATS`), les suffixes techniques en anglais
-  (`Controller`, `Service`, `Repository`, `Request`, `Response`, `Mapper`, `Exception`).
+- Nommage : voir « Conventions de nommage » ci-dessous.
 - Injection par constructeur uniquement (`@RequiredArgsConstructor` + `private final`), jamais `@Autowired` sur un champ.
 - Lombok limité à `@Getter`, `@RequiredArgsConstructor`, `@NoArgsConstructor(access = PROTECTED)`, `@Slf4j`.
 - Records pour tout objet immuable. `var` quand le type se lit à droite. Streams plutôt que boucles d'accumulation.
@@ -116,6 +115,31 @@ Ne créer un sous-package que lorsqu'il a au moins une classe.
 - Logs : `@Slf4j`, `debug` pour le détail, `warn` / `error` avec l'exception ; jamais de donnée personnelle.
 - Commentaires : Javadoc courte sur le *pourquoi* (règle `RG-xx`, story `US-xx.x`), jamais de paraphrase ni de code
   commenté.
+
+## Conventions de nommage
+
+Le métier en **français** (`rechercher`, `NB_MAX_RESULTATS`), les suffixes de rôle technique en anglais. Un nom dit
+*ce que fait* le type, jamais *quelle sorte* de type c'est : pas de suffixe `Enum`, `Interface`, `Impl`, `Dto`,
+`Entity`, ni de préfixe `I`.
+
+| Élément | Convention | Exemple |
+|---|---|---|
+| Entité | nom métier au singulier | `Ingredient`, `Plat` |
+| Enum | nom métier au singulier ; constantes en `MAJUSCULES_SNAKE` | `Rayon.FRUITS_LEGUMES`, `UniteMesure` |
+| Record de valeur | nom métier | `ValeursNutritionnelles` |
+| Interface | nom du rôle | `IngredientRepository`, `GenerateurDePlats` |
+| Implémentation d'une interface | précise *comment* elle le fait | `GenerateurDePlatsOpenAi`, `GenerateurDePlatsFactice` |
+| Controller / Service / Repository / Mapper | `<Domaine>` + rôle | `IngredientController`, `IngredientMapper` |
+| DTO d'entrée | `<Action><Domaine>Request` | `CreerIngredientRequest`, `ModifierIngredientRequest` |
+| DTO de sortie | `<Domaine>Response`, ou `<Domaine><Vue>Response` si plusieurs vues | `IngredientResponse`, `PlatResumeResponse` |
+| Exception | `<Domaine><Problème>Exception` | `IngredientIntrouvableException`, `IngredientEnDoubleException` |
+| Client externe | `<Service>Client` | `OpenFoodFactsClient` |
+| Propriétés de config | `<Domaine>Properties` (`@ConfigurationProperties`) | `IaProperties` |
+| Méthode | verbe à l'infinitif ; booléen en `est…` / `a…` / `peut…` | `creer`, `estPerime()`, `peutEtreCuisine()` |
+| Constante | `MAJUSCULES_SNAKE` | `NB_MAX_RESULTATS` |
+| Package | minuscules, un seul mot | `ingredient`, `armoire` |
+| Test unitaire / d'intégration | `<Classe>Tests` / `<Domaine>IntegrationTests` | `IngredientServiceTests` |
+| Migration Flyway | `V<n>__verbe_complement.sql` | `V3__ajouter_table_armoire.sql` |
 
 ## Tests
 
