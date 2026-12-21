@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>4.2.0</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath/>
+		<!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.fitmeal</groupId>
 	<artifactId>fitmeal-backend</artifactId>
@@ -17,6 +17,10 @@
 		<java.version>21</java.version>
 		<springdoc.version>3.3.0</springdoc.version>
 		<jacoco.version>0.8.16</jacoco.version>
+		<spotless.version>3.12.0</spotless.version>
+		<palantir-java-format.version>2.103.0</palantir-java-format.version>
+		<maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
+		<checkstyle.version>14.5.0</checkstyle.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -110,10 +114,10 @@
 				<executions>
 					<execution>
 						<id>default-compile</id>
-						<phase>compile</phase>
 						<goals>
 							<goal>compile</goal>
 						</goals>
+						<phase>compile</phase>
 						<configuration>
 							<annotationProcessorPaths>
 								<path>
@@ -125,10 +129,10 @@
 					</execution>
 					<execution>
 						<id>default-testCompile</id>
-						<phase>test-compile</phase>
 						<goals>
 							<goal>testCompile</goal>
 						</goals>
+						<phase>test-compile</phase>
 						<configuration>
 							<annotationProcessorPaths>
 								<path>
@@ -152,10 +156,70 @@
 					</execution>
 					<execution>
 						<id>report</id>
-						<phase>test</phase>
 						<goals>
 							<goal>report</goal>
 						</goals>
+						<phase>test</phase>
+					</execution>
+				</executions>
+			</plugin>
+			<!-- Mise en forme : ./mvnw spotless:apply corrige, ./mvnw verify échoue si un fichier n'est pas formaté. -->
+			<plugin>
+				<groupId>com.diffplug.spotless</groupId>
+				<artifactId>spotless-maven-plugin</artifactId>
+				<version>${spotless.version}</version>
+				<configuration>
+					<java>
+						<palantirJavaFormat>
+							<version>${palantir-java-format.version}</version>
+							<formatJavadoc>true</formatJavadoc>
+						</palantirJavaFormat>
+						<removeUnusedImports/>
+						<forbidWildcardImports/>
+						<trimTrailingWhitespace/>
+						<endWithNewline/>
+					</java>
+					<pom>
+						<sortPom>
+							<expandEmptyElements>false</expandEmptyElements>
+							<nrOfIndentSpace>-1</nrOfIndentSpace>
+						</sortPom>
+					</pom>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>check</goal>
+						</goals>
+						<phase>verify</phase>
+					</execution>
+				</executions>
+			</plugin>
+			<!-- Qualité : règles dans config/checkstyle/checkstyle.xml, toute violation fait échouer ./mvnw verify. -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-checkstyle-plugin</artifactId>
+				<version>${maven-checkstyle-plugin.version}</version>
+				<configuration>
+					<configLocation>config/checkstyle/checkstyle.xml</configLocation>
+					<includeTestSourceDirectory>true</includeTestSourceDirectory>
+					<consoleOutput>true</consoleOutput>
+					<failOnViolation>true</failOnViolation>
+					<violationSeverity>warning</violationSeverity>
+				</configuration>
+				<dependencies>
+					<dependency>
+						<groupId>com.puppycrawl.tools</groupId>
+						<artifactId>checkstyle</artifactId>
+						<version>${checkstyle.version}</version>
+					</dependency>
+				</dependencies>
+				<executions>
+					<execution>
+						<goals>
+							<goal>check</goal>
+						</goals>
+						<phase>verify</phase>
 					</execution>
 				</executions>
 			</plugin>

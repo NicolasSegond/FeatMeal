@@ -21,7 +21,8 @@ Pour lancer l'API hors de Docker : `docker compose up -d db`, puis `cd backend &
 
 | Besoin | Commande |
 |---|---|
-| Lancer les tests (Docker requis) | `cd backend && ./mvnw verify` |
+| Formater le code | `cd backend && ./mvnw spotless:apply` |
+| Lancer les tests, le contrôle du format et Checkstyle (Docker requis) | `cd backend && ./mvnw verify` |
 | Voir la couverture | `backend/target/site/jacoco/index.html`, après les tests |
 | Repartir d'une base neuve | `docker compose down -v`, **efface les données locales** |
 
@@ -29,24 +30,44 @@ Le mot de passe PostgreSQL est fixé à la création de la base : après un chan
 
 ## Stack
 
-Java 21, Spring Boot 4.2, Spring Data JPA, Flyway, PostgreSQL 16, springdoc, JUnit 5, Mockito, Testcontainers.
+Java 21, Spring Boot 4.2, Spring Data JPA, Flyway, PostgreSQL 16, springdoc, JUnit 5, Mockito, Testcontainers,
+Spotless (palantir-java-format) et Checkstyle.
 
 ## Organisation du code
 
-Un package par domaine dans `backend/src/main/java/com/fitmeal`, avec à l'intérieur les couches controller → service → repository :
+Un package par domaine dans `backend/src/main/java/com/fitmeal`, puis un sous-package par rôle technique :
 
-- `common/error` : format d'erreur unique (`ApiError`) et traduction des exceptions en codes HTTP
-- `common/config` : configuration transverse
-- `user` : utilisateur et `CurrentUserService`
-- `ingredient` : référentiel d'ingrédients, **exemple à suivre pour les autres domaines**
+```
+com/fitmeal/
+├── common/          config/ (configuration transverse), error/ (format d'erreur ApiError, exceptions de base)
+├── user/            utilisateur et CurrentUserService (pas encore migré)
+└── ingredient/      référentiel d'ingrédients, exemple à suivre pour les autres domaines
+    ├── controller/  IngredientController
+    ├── service/     IngredientService
+    ├── repository/  IngredientRepository
+    ├── entity/      Ingredient, ValeursNutritionnelles, enums
+    ├── dto/         CreerIngredientRequest, IngredientResponse
+    ├── mapper/      IngredientMapper
+    └── exception/   IngredientIntrouvableException, IngredientEnDoubleException
+```
 
-Conventions :
+Principales conventions (toutes les règles sont dans [`CLAUDE.md`](CLAUDE.md)) :
 
-- Une entité ne sort jamais d'un service : les entrées et sorties de l'API sont des records (`XxxRequest`, `XxxResponse`).
-- L'utilisateur courant vient toujours de `CurrentUserService`. C'est l'utilisateur démo jusqu'au sprint 6, où seule cette classe changera pour lire le JWT.
-- Toute évolution du schéma est une nouvelle migration `V<n>__description.sql`. Ne jamais modifier une migration déjà fusionnée.
-- Tests : Mockito pour la logique d'un service (`IngredientServiceTests`), `@IntegrationTest` pour l'API avec un vrai PostgreSQL (`IngredientIntegrationTests`).
-- Une branche par story, créée depuis `develop` (`US-02.2-creer-ingredient`), avec l'ID de la story dans les messages de commit.
+- Sens unique `controller` → `service` → `repository` / `entity`. Une entité ne sort jamais d'un service : l'API
+  reçoit et renvoie des records (`dto/`), convertis par le `mapper/`.
+- Les entités n'ont pas de setters publics : elles se créent et se modifient par des méthodes métier
+  (`Ingredient.creerManuel(...)`).
+- Un domaine n'utilise que le service d'un autre domaine, jamais son repository ni ses entités.
+- L'utilisateur courant vient toujours de `CurrentUserService`. C'est l'utilisateur démo jusqu'au sprint 6, où seule
+  cette classe changera pour lire le JWT.
+- Toute évolution du schéma est une nouvelle migration `V<n>__description.sql`. Ne jamais modifier une migration déjà
+  fusionnée.
+- Tests : test unitaire de l'entité (`IngredientTests`), Mockito pour le service (`IngredientServiceTests`),
+  `@IntegrationTest` pour l'API avec un vrai PostgreSQL (`IngredientIntegrationTests`).
+- Mise en forme par Spotless et qualité par Checkstyle (`backend/config/checkstyle/checkstyle.xml`) : `./mvnw verify`
+  échoue en cas d'écart.
+- Une branche par story, créée depuis `develop` (`US-02.2-creer-ingredient`), avec l'ID de la story dans les messages
+  de commit.
 
 ## Avancement
 
@@ -56,8 +77,8 @@ Conventions :
 | US-01.2 Swagger | 1 | Fait |
 | US-01.4 Flyway et données de démo | 1 | Fait |
 | US-02.1 Rechercher un ingrédient | 1 | Fait |
-| US-02.2 Créer un ingrédient | 1 | **À faire ensuite** (ajouter l'erreur 409) |
-| US-02.3 Modifier ou supprimer un ingrédient | 1 | À faire |
+| US-02.2 Créer un ingrédient | 1 | Fait |
+| US-02.3 Modifier ou supprimer un ingrédient | 1 | **À faire ensuite** |
 | US-02.4 Importer la table Ciqual | 1 | À faire |
 | US-03.1 à US-03.3 Armoire | 1 | À faire |
-| US-01.3 Erreurs au format commun | 2 | Base en place (400, 404, 500), à compléter au fil des stories |
+| US-01.3 Erreurs au format commun | 2 | Base en place (400, 404, 409, 500), à compléter au fil des stories |
