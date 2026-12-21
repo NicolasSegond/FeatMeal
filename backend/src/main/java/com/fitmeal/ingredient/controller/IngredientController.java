@@ -1,6 +1,9 @@
-package com.fitmeal.ingredient;
+package com.fitmeal.ingredient.controller;
 
 import com.fitmeal.common.error.ApiError;
+import com.fitmeal.ingredient.dto.CreerIngredientRequest;
+import com.fitmeal.ingredient.dto.IngredientResponse;
+import com.fitmeal.ingredient.service.IngredientService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -53,7 +56,7 @@ public class IngredientController {
             responseCode = "409",
             description = "Nom ou code-barres déjà utilisé",
             content = @Content(schema = @Schema(implementation = ApiError.class)))
-    public ResponseEntity<IngredientResponse> creer(@Valid @RequestBody IngredientRequest requete) {
+    public ResponseEntity<IngredientResponse> creer(@Valid @RequestBody CreerIngredientRequest requete) {
         var cree = ingredientService.creer(requete);
         var adresse = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")

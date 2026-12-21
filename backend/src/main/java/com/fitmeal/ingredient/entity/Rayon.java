@@ -1,4 +1,4 @@
-package com.fitmeal.ingredient;
+package com.fitmeal.ingredient.entity;
 
 public enum Rayon {
     FRAIS,

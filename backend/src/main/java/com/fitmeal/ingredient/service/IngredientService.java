@@ -1,7 +1,11 @@
-package com.fitmeal.ingredient;
+package com.fitmeal.ingredient.service;
 
-import com.fitmeal.common.error.ConflictException;
-import com.fitmeal.common.error.ResourceNotFoundException;
+import com.fitmeal.ingredient.dto.CreerIngredientRequest;
+import com.fitmeal.ingredient.dto.IngredientResponse;
+import com.fitmeal.ingredient.exception.IngredientEnDoubleException;
+import com.fitmeal.ingredient.exception.IngredientIntrouvableException;
+import com.fitmeal.ingredient.mapper.IngredientMapper;
+import com.fitmeal.ingredient.repository.IngredientRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Limit;
@@ -19,26 +23,26 @@ public class IngredientService {
 
     public List<IngredientResponse> rechercher(String nom) {
         return ingredientRepository.rechercherParNom(nom.strip(), Limit.of(NB_MAX_RESULTATS)).stream()
-                .map(IngredientResponse::from)
+                .map(IngredientMapper::toResponse)
                 .toList();
     }
 
     public IngredientResponse trouver(Long id) {
         return ingredientRepository
                 .findById(id)
-                .map(IngredientResponse::from)
-                .orElseThrow(() -> new ResourceNotFoundException("Ingrédient introuvable : " + id));
+                .map(IngredientMapper::toResponse)
+                .orElseThrow(() -> new IngredientIntrouvableException(id));
     }
 
     @Transactional
-    public IngredientResponse creer(IngredientRequest requete) {
-        var ingredient = requete.toNewEntity();
+    public IngredientResponse creer(CreerIngredientRequest requete) {
+        var ingredient = IngredientMapper.toNouvelIngredient(requete);
         if (ingredientRepository.existsByNomIgnoreCase(ingredient.getNom())) {
-            throw new ConflictException("Un ingrédient porte déjà ce nom : " + ingredient.getNom());
+            throw IngredientEnDoubleException.parNom(ingredient.getNom());
         }
         if (ingredient.getCodeBarres() != null && ingredientRepository.existsByCodeBarres(ingredient.getCodeBarres())) {
-            throw new ConflictException("Un ingrédient porte déjà ce code-barres : " + ingredient.getCodeBarres());
+            throw IngredientEnDoubleException.parCodeBarres(ingredient.getCodeBarres());
         }
-        return IngredientResponse.from(ingredientRepository.save(ingredient));
+        return IngredientMapper.toResponse(ingredientRepository.save(ingredient));
     }
 }
