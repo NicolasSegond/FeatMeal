@@ -2,6 +2,7 @@ package com.fitmeal.ingredient.mapper;
 
 import com.fitmeal.ingredient.dto.CreerIngredientRequest;
 import com.fitmeal.ingredient.dto.IngredientResponse;
+import com.fitmeal.ingredient.dto.ModifierIngredientRequest;
 import com.fitmeal.ingredient.entity.Ingredient;
 import com.fitmeal.ingredient.entity.ValeursNutritionnelles;
 
@@ -14,6 +15,19 @@ public final class IngredientMapper {
         var valeurs = new ValeursNutritionnelles(
                 requete.calories100g(), requete.proteines100g(), requete.glucides100g(), requete.lipides100g());
         return Ingredient.creerManuel(
+                requete.nom(),
+                valeurs,
+                requete.rayon(),
+                requete.uniteMesure(),
+                requete.codeBarres(),
+                requete.poidsUnitaireG(),
+                requete.conditionnement());
+    }
+
+    public static void appliquerModification(ModifierIngredientRequest requete, Ingredient ingredient) {
+        var valeurs = new ValeursNutritionnelles(
+                requete.calories100g(), requete.proteines100g(), requete.glucides100g(), requete.lipides100g());
+        ingredient.modifier(
                 requete.nom(),
                 valeurs,
                 requete.rayon(),

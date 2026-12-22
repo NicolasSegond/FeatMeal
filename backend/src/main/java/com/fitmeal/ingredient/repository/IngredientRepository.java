@@ -20,4 +20,8 @@ public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
     boolean existsByNomIgnoreCase(String nom);
 
     boolean existsByCodeBarres(String codeBarres);
+
+    boolean existsByNomIgnoreCaseAndIdNot(String nom, Long id);
+
+    boolean existsByCodeBarresAndIdNot(String codeBarres, Long id);
 }
