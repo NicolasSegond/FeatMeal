@@ -3,8 +3,10 @@ package com.fitmeal.ingredient.controller;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -15,6 +17,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.json.JsonMapper;
 
 @IntegrationTest
 class IngredientIntegrationTests {
@@ -112,5 +115,79 @@ class IngredientIntegrationTests {
 						"""))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.champs[*].champ", containsInAnyOrder("nom", "calories100g", "rayon")));
+    }
+
+    @Test
+    void modifieUnIngredientExistant() throws Exception {
+        var id = idDe("Riz blanc cru");
+
+        mockMvc.perform(put("/api/ingredients/{id}", id)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(QUINOA.replace("Quinoa", "Riz complet cru")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(id))
+                .andExpect(jsonPath("$.nom").value("Riz complet cru"));
+
+        mockMvc.perform(get("/api/ingredients/{id}", id))
+                .andExpect(jsonPath("$.nom").value("Riz complet cru"))
+                .andExpect(jsonPath("$.calories100g").value(368))
+                .andExpect(jsonPath("$.source").value("MANUEL"));
+    }
+
+    @Test
+    void accepteDeGarderSonPropreNomEnChangeantLaCasse() throws Exception {
+        mockMvc.perform(put("/api/ingredients/{id}", idDe("Blanc de poulet"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(QUINOA.replace("Quinoa", "BLANC DE POULET")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nom").value("BLANC DE POULET"));
+    }
+
+    @Test
+    void refuseLeNomDUnAutreIngredientAvecUnMessageClair() throws Exception {
+        mockMvc.perform(put("/api/ingredients/{id}", idDe("Riz blanc cru"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(QUINOA.replace("Quinoa", "blanc de poulet")))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("Un ingrédient porte déjà ce nom : blanc de poulet"));
+    }
+
+    @Test
+    void refuseDeModifierUnIngredientInexistantOuAvecDesDonneesInvalides() throws Exception {
+        mockMvc.perform(put("/api/ingredients/999999")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(QUINOA))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value(404));
+
+        mockMvc.perform(put("/api/ingredients/{id}", idDe("Riz blanc cru"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(QUINOA.replace("368", "-1")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.champs[0].champ").value("calories100g"));
+    }
+
+    @Test
+    void supprimeUnIngredientInutilise() throws Exception {
+        var id = idDe("Riz blanc cru");
+
+        mockMvc.perform(delete("/api/ingredients/{id}", id)).andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/ingredients/{id}", id)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void refuseDeSupprimerUnIngredientInexistant() throws Exception {
+        mockMvc.perform(delete("/api/ingredients/999999"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value("Ingrédient introuvable : 999999"));
+    }
+
+    private long idDe(String nom) throws Exception {
+        var json = mockMvc.perform(get("/api/ingredients").param("nom", nom))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        return JsonMapper.builder().build().readTree(json).get(0).get("id").asLong();
     }
 }

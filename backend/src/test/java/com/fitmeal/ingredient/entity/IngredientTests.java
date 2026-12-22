@@ -26,4 +26,22 @@ class IngredientTests {
 
         assertThat(ingredient.getNom()).isEqualTo("Quinoa");
     }
+
+    @Test
+    void modifieToutSaufLaSource() {
+        var ingredient = Ingredient.creerManuel(
+                "Quinoa", QUINOA, RayonEnum.EPICERIE, UniteMesureEnum.GRAMME, "3017620422003", null, 500.0);
+        var corrigees = new ValeursNutritionnelles(120, 4.4, 21, 1.9);
+
+        ingredient.modifier(" Quinoa cuit ", corrigees, RayonEnum.FRAIS, UniteMesureEnum.PIECE, null, 150.0, null);
+
+        assertThat(ingredient.getNom()).isEqualTo("Quinoa cuit");
+        assertThat(ingredient.getValeursNutritionnelles()).isEqualTo(corrigees);
+        assertThat(ingredient.getRayon()).isEqualTo(RayonEnum.FRAIS);
+        assertThat(ingredient.getUniteMesure()).isEqualTo(UniteMesureEnum.PIECE);
+        assertThat(ingredient.getCodeBarres()).isNull();
+        assertThat(ingredient.getPoidsUnitaireG()).isEqualTo(150.0);
+        assertThat(ingredient.getConditionnement()).isNull();
+        assertThat(ingredient.getSource()).isEqualTo(SourceIngredientEnum.MANUEL);
+    }
 }

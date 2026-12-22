@@ -44,7 +44,7 @@ public class Ingredient {
     @Enumerated(EnumType.STRING)
     private SourceIngredientEnum source;
 
-    /** Ingrédient saisi à la main : la source est toujours MANUEL et le nom est débarrassé des espaces autour. */
+    /** Ingrédient saisi à la main : la source est toujours MANUEL. */
     public static Ingredient creerManuel(
             String nom,
             ValeursNutritionnelles valeursNutritionnelles,
@@ -54,14 +54,35 @@ public class Ingredient {
             Double poidsUnitaireG,
             Double conditionnement) {
         var ingredient = new Ingredient();
-        ingredient.nom = nom.strip();
-        ingredient.valeursNutritionnelles = valeursNutritionnelles;
-        ingredient.rayon = rayon;
-        ingredient.uniteMesure = uniteMesure;
-        ingredient.codeBarres = codeBarres;
-        ingredient.poidsUnitaireG = poidsUnitaireG;
-        ingredient.conditionnement = conditionnement;
         ingredient.source = SourceIngredientEnum.MANUEL;
+        ingredient.modifier(
+                nom, valeursNutritionnelles, rayon, uniteMesure, codeBarres, poidsUnitaireG, conditionnement);
         return ingredient;
+    }
+
+    /**
+     * Remplace toutes les données saisissables, le nom étant débarrassé des espaces autour. La source ne change pas :
+     * un aliment Ciqual corrigé reste un aliment Ciqual (US-02.3).
+     */
+    public void modifier(
+            String nom,
+            ValeursNutritionnelles valeursNutritionnelles,
+            RayonEnum rayon,
+            UniteMesureEnum uniteMesure,
+            String codeBarres,
+            Double poidsUnitaireG,
+            Double conditionnement) {
+        this.nom = normaliserNom(nom);
+        this.valeursNutritionnelles = valeursNutritionnelles;
+        this.rayon = rayon;
+        this.uniteMesure = uniteMesure;
+        this.codeBarres = codeBarres;
+        this.poidsUnitaireG = poidsUnitaireG;
+        this.conditionnement = conditionnement;
+    }
+
+    /** Nom tel qu'il est enregistré : sans les espaces autour. Sert aussi aux vérifications d'unicité. */
+    public static String normaliserNom(String nom) {
+        return nom.strip();
     }
 }
