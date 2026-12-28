@@ -44,6 +44,10 @@ public class Ingredient {
     @Enumerated(EnumType.STRING)
     private SourceIngredientEnum source;
 
+    /** Code de l'aliment dans la table Ciqual, pour les ingrédients de source CIQUAL (US-02.4). */
+    @Column(name = "code_ciqual")
+    private Integer codeCiqual;
+
     /** Ingrédient saisi à la main : la source est toujours MANUEL. */
     public static Ingredient creerManuel(
             String nom,
@@ -57,6 +61,20 @@ public class Ingredient {
         ingredient.source = SourceIngredientEnum.MANUEL;
         ingredient.modifier(
                 nom, valeursNutritionnelles, rayon, uniteMesure, codeBarres, poidsUnitaireG, conditionnement);
+        return ingredient;
+    }
+
+    /** Aliment de la table Ciqual : valeurs pour 100 g, sans code-barres ni conditionnement (US-02.4). */
+    public static Ingredient creerDepuisCiqual(
+            Integer codeCiqual,
+            String nom,
+            ValeursNutritionnelles valeursNutritionnelles,
+            RayonEnum rayon,
+            UniteMesureEnum uniteMesure) {
+        var ingredient = new Ingredient();
+        ingredient.source = SourceIngredientEnum.CIQUAL;
+        ingredient.codeCiqual = codeCiqual;
+        ingredient.modifier(nom, valeursNutritionnelles, rayon, uniteMesure, null, null, null);
         return ingredient;
     }
 

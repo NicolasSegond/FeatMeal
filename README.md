@@ -69,6 +69,17 @@ Principales conventions (toutes les règles sont dans [`CLAUDE.md`](CLAUDE.md)) 
 - Une branche par story, créée depuis `develop` (`US-02.2-creer-ingredient`), avec l'ID de la story dans les messages
   de commit.
 
+## Données nutritionnelles
+
+Au démarrage, l'API importe dans le référentiel les aliments de la **table Ciqual** de l'ANSES absents de la base
+(2 298 aliments dont les calories, protéines, glucides et lipides sont connus ; aucun doublon au redémarrage).
+
+- Source : Anses. 2020. Table de composition nutritionnelle des aliments Ciqual. Licence
+  [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/), <https://zenodo.org/records/4770600>.
+- Fichier : `backend/src/main/resources/ciqual/ciqual.csv`, généré depuis l'archive XML officielle par
+  `backend/scripts/ciqual/generer_csv_ciqual.py` (à relancer pour passer à une nouvelle version de la table).
+- Désactiver l'import : `fitmeal.ciqual.import-au-demarrage: false` (c'est le cas dans les tests).
+
 ## Avancement
 
 | Story | Sprint | État |
@@ -79,6 +90,6 @@ Principales conventions (toutes les règles sont dans [`CLAUDE.md`](CLAUDE.md)) 
 | US-02.1 Rechercher un ingrédient | 1 | Fait |
 | US-02.2 Créer un ingrédient | 1 | Fait |
 | US-02.3 Modifier ou supprimer un ingrédient | 1 | Fait (refus de suppression branché avec l'armoire et les recettes) |
-| US-02.4 Importer la table Ciqual | 1 | **À faire ensuite** |
-| US-03.1 à US-03.3 Armoire | 1 | À faire |
+| US-02.4 Importer la table Ciqual | 1 | Fait |
+| US-03.1 à US-03.3 Armoire | 1 | **À faire ensuite** |
 | US-01.3 Erreurs au format commun | 2 | Base en place (400, 404, 409, 500), à compléter au fil des stories |

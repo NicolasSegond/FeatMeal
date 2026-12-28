@@ -16,3 +16,7 @@ springdoc:
 fitmeal:
   # Utilisateur utilisé à la place de l'utilisateur connecté jusqu'au sprint 6 (US-11.3).
   demo-user-email: demo@fitmeal.local
+  ciqual:
+    # Table Ciqual de l'ANSES (CC-BY 4.0), générée par backend/scripts/ciqual/generer_csv_ciqual.py (US-02.4).
+    fichier: classpath:ciqual/ciqual.csv
+    import-au-demarrage: true
