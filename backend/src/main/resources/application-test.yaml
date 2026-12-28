@@ -2,3 +2,8 @@
 logging:
   level:
     com.fitmeal: debug
+
+fitmeal:
+  ciqual:
+    # Les tests gardent les seules données de démo ; l'import est testé à part (ImportCiqualIntegrationTests).
+    import-au-demarrage: false

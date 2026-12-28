@@ -44,4 +44,15 @@ class IngredientTests {
         assertThat(ingredient.getConditionnement()).isNull();
         assertThat(ingredient.getSource()).isEqualTo(SourceIngredientEnum.MANUEL);
     }
+
+    @Test
+    void unAlimentCiqualGardeSonCodeEtSaSource() {
+        var ingredient = Ingredient.creerDepuisCiqual(
+                4008, "Pomme de terre, sans peau, crue", QUINOA, RayonEnum.FRUITS_LEGUMES, UniteMesureEnum.GRAMME);
+
+        assertThat(ingredient.getSource()).isEqualTo(SourceIngredientEnum.CIQUAL);
+        assertThat(ingredient.getCodeCiqual()).isEqualTo(4008);
+        assertThat(ingredient.getCodeBarres()).isNull();
+        assertThat(ingredient.getConditionnement()).isNull();
+    }
 }
