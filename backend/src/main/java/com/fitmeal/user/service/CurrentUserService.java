@@ -27,4 +27,9 @@ public class CurrentUserService {
                 .findByEmail(demoUserEmail)
                 .orElseThrow(() -> new IllegalStateException("Utilisateur démo absent : " + demoUserEmail));
     }
+
+    /** Identifiant de l'utilisateur courant : ce que les autres domaines utilisent pour rattacher leurs données. */
+    public Long getCurrentUserId() {
+        return getCurrentUser().getId();
+    }
 }
