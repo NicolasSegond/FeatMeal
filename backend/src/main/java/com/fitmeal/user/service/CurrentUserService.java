@@ -1,5 +1,7 @@
-package com.fitmeal.user;
+package com.fitmeal.user.service;
 
+import com.fitmeal.user.entity.User;
+import com.fitmeal.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 

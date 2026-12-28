@@ -40,7 +40,7 @@ Un package par domaine dans `backend/src/main/java/com/fitmeal`, puis un sous-pa
 ```
 com/fitmeal/
 ├── common/          config/ (configuration transverse), error/ (format d'erreur ApiError, exceptions de base)
-├── user/            utilisateur et CurrentUserService (pas encore migré)
+├── user/            utilisateur et CurrentUserService (entity/, repository/, service/)
 └── ingredient/      référentiel d'ingrédients, exemple à suivre pour les autres domaines
     ├── controller/  IngredientController
     ├── service/     IngredientService
