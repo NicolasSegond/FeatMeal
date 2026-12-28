@@ -25,7 +25,7 @@ public class IngredientService {
 
     private final IngredientRepository ingredientRepository;
 
-    /** Vide tant qu'aucun domaine ne référence les ingrédients (arrivée de l'armoire avec US-03.1). */
+    /** Un par domaine qui référence les ingrédients : armoire (US-03.1), puis recettes. */
     private final List<VerificateurUtilisationIngredient> verificateursUtilisation;
 
     public List<IngredientResponse> rechercher(String nom) {

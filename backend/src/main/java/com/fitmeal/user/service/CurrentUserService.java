@@ -1,5 +1,7 @@
-package com.fitmeal.user;
+package com.fitmeal.user.service;
 
+import com.fitmeal.user.entity.User;
+import com.fitmeal.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -24,5 +26,10 @@ public class CurrentUserService {
         return userRepository
                 .findByEmail(demoUserEmail)
                 .orElseThrow(() -> new IllegalStateException("Utilisateur démo absent : " + demoUserEmail));
+    }
+
+    /** Identifiant de l'utilisateur courant : ce que les autres domaines utilisent pour rattacher leurs données. */
+    public Long getCurrentUserId() {
+        return getCurrentUser().getId();
     }
 }

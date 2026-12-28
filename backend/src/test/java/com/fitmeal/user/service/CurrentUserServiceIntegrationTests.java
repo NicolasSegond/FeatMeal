@@ -1,4 +1,4 @@
-package com.fitmeal.user;
+package com.fitmeal.user.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

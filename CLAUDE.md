@@ -27,8 +27,8 @@ Ne jamais désactiver une règle Checkstyle ou Spotless pour faire passer le bui
 
 ## Architecture cible
 
-> `ingredient` suit cette organisation et sert de modèle. `user` est encore à plat : le migrer quand une story le
-> touche, dans un commit de refactoring séparé (`refactor(US-xx.x) : …`) qui ne change aucun comportement.
+> `ingredient` suit cette organisation et sert de modèle. Tout domaine qui ne la suit pas encore est migré quand une
+> story le touche, dans un commit de refactoring séparé (`refactor(US-xx.x) : …`) qui ne change aucun comportement.
 
 ### Un package par domaine, puis un sous-package par rôle technique
 

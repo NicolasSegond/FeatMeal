@@ -40,7 +40,8 @@ Un package par domaine dans `backend/src/main/java/com/fitmeal`, puis un sous-pa
 ```
 com/fitmeal/
 ├── common/          config/ (configuration transverse), error/ (format d'erreur ApiError, exceptions de base)
-├── user/            utilisateur et CurrentUserService (pas encore migré)
+├── user/            utilisateur et CurrentUserService (entity/, repository/, service/)
+├── armoire/         stock d'ingrédients de l'utilisateur, un lot par ingrédient et date de péremption
 └── ingredient/      référentiel d'ingrédients, exemple à suivre pour les autres domaines
     ├── controller/  IngredientController
     ├── service/     IngredientService
@@ -89,7 +90,9 @@ Au démarrage, l'API importe dans le référentiel les aliments de la **table Ci
 | US-01.4 Flyway et données de démo | 1 | Fait |
 | US-02.1 Rechercher un ingrédient | 1 | Fait |
 | US-02.2 Créer un ingrédient | 1 | Fait |
-| US-02.3 Modifier ou supprimer un ingrédient | 1 | Fait (refus de suppression branché avec l'armoire et les recettes) |
+| US-02.3 Modifier ou supprimer un ingrédient | 1 | Fait (refus de suppression : armoire branchée, recettes à venir) |
 | US-02.4 Importer la table Ciqual | 1 | Fait |
-| US-03.1 à US-03.3 Armoire | 1 | **À faire ensuite** |
+| US-03.1 Ajouter un produit au placard | 1 | Fait |
+| US-03.2 Consulter mon placard | 1 | **À faire ensuite** |
+| US-03.3 Mettre à jour ou retirer un produit | 1 | À faire |
 | US-01.3 Erreurs au format commun | 2 | Base en place (400, 404, 409, 500), à compléter au fil des stories |

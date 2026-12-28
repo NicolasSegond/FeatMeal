@@ -1,5 +1,6 @@
-package com.fitmeal.user;
+package com.fitmeal.user.repository;
 
+import com.fitmeal.user.entity.User;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
